@@ -1,0 +1,298 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects | CCCS 101 Student Portfolio</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <header class="site-header">
+        <div class="logo">
+            <a href="index.html">CCCS 101 Portfolio</a>
+        </div>
+
+        <nav class="main-nav" aria-label="Main Navigation">
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="projects.html" class="active" aria-current="page">Projects</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="reflection.html">Reflection</a></li>
+                <li><a href="domain.html">Domain</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <section class="hero-section">
+            <h1>My Projects and Learning Artifacts</h1>
+            <p class="subtitle">
+                A collection of selected activities and outputs from my Introduction to Computing course.
+            </p>
+        </section>
+
+        <!-- COMPUTATIONAL THINKING -->
+        <section id="computational-thinking" class="project-group">
+            <h2 class="section-title">Computational Thinking</h2>
+
+            <div class="cards-grid">
+
+                <article class="card">
+                    <h3>Municipal Smart Water Tariff Billing System</h3>
+
+                    <p class="artifact-meta">
+                        Learning Task 2 - Problem Set 1 | Algorithm and Flowchart |
+                        Problem Decomposition, Conditional Statements, and Computation
+                    </p>
+                    <div class="picture">
+                    <figure>
+                        <img src="../assets/images/watermetricfc.png"
+                             alt="Flowchart showing the steps for calculating water consumption charges, senior citizen discounts, and the final water bill.">
+
+                        <figcaption>
+                            Flowchart for the Municipal Smart Water Tariff Billing System.
+                        </figcaption>
+                    </figure>
+
+                    <h4>Pseudocode</h4>
+
+                    <pre><code>BEGIN
+    INPUT consumption
+    INPUT is_senior
+
+    SET is_senior &lt;- (is_senior &gt;= 60)
+    SET base_fee &lt;- 120.00
+    SET surcharge &lt;- 35.00
+
+    IF is_senior THEN
+        SET discount &lt;- 0.05
+    ELSE
+        SET discount &lt;- 0
+    END IF
+
+    IF consumption &lt;= 10 THEN
+        SET volumetric_charges &lt;- consumption * 0
+    ELIF consumption &lt;= 20 THEN
+        SET volumetric_charges &lt;- consumption * 18.50
+    ELIF consumption &lt;= 35 THEN
+        SET volumetric_charges &lt;- consumption * 24.00
+    ELSE
+        SET volumetric_charges &lt;- consumption * 32.00
+    END IF
+
+    SET subtotal &lt;- (volumetric_charges + base_fee)
+                     - ((volumetric_charges + base_fee) * discount)
+    SET total &lt;- subtotal + surcharge
+
+    DISPLAY total
+END</code></pre>
+
+                    <p><strong>What I did:</strong> I developed an algorithm for calculating water bills by identifying the required inputs, setting the billing rates, and applying the appropriate conditions for consumption charges and senior citizen discounts.</p>
+
+                    <p><strong>What I learned:</strong> I learned how conditional statements and mathematical operations can be combined to solve a real-world billing problem.</p>
+                </article>
+                    </div>
+                <article class="card">
+                    <h3>CSPC Academic Standing and Latin Honors Eligibility Checker</h3>
+
+                    <p class="artifact-meta">
+                        Learning Task 2 - Problem Set 2 | Pseudocode and Flowchart |
+                        Nested Conditions, Logical Decisions, and Classification
+                    </p>
+                <div class="picture2">
+                    <figure>
+                        <img src="../assets/images/gradefc.png"
+                             alt="Flowchart showing how student grades, failing subjects, and disciplinary violations determine academic standing.">
+
+                        <figcaption>
+                            Flowchart for determining academic standing and Latin Honors eligibility.
+                        </figcaption>
+                    </figure>
+
+                    <h4>Pseudocode</h4>
+
+                    <pre><code>BEGIN
+    INPUT student_name
+    INPUT gwa
+    INPUT credit_units
+    INPUT failing_count
+    INPUT violation_input
+
+    SET has_violation &lt;- violation_input = "true"
+
+    IF gwa &gt; 3.00 THEN
+        SET standing &lt;- "Disqualified / Non-Graduating"
+    ELSE
+        IF failing_count &gt; 0 THEN
+            SET standing &lt;- "Disqualified / Non-Graduating"
+        ELSE
+            IF has_violation = TRUE THEN
+                SET standing &lt;- "Regular Graduation"
+            ELSE
+                IF gwa &lt;= 1.20 THEN
+                    SET standing &lt;- "Summa Cum Laude"
+                ELSE
+                    IF gwa &lt;= 1.45 THEN
+                        SET standing &lt;- "Magna Cum Laude"
+                    ELSE
+                        IF gwa &lt;= 1.75 THEN
+                            SET standing &lt;- "Cum Laude"
+                        ELSE
+                            IF gwa &lt;= 2.00 THEN
+                                SET standing &lt;- "Academic Distinction"
+                            ELSE
+                                SET standing &lt;- "Regular Graduation"
+                            ENDIF
+                        ENDIF
+                    ENDIF
+                ENDIF
+            ENDIF
+        ENDIF
+    ENDIF
+
+    DISPLAY student_name
+    DISPLAY gwa
+    DISPLAY standing
+END</code></pre>
+
+                    <p><strong>What I did:</strong> I created an algorithm that evaluates a student's GWA, credit units, failing grades, and disciplinary record to determine their academic standing and possible Latin honors eligibility.</p>
+
+                    <p><strong>What I learned:</strong> I learned how nested conditional statements and logical decisions can be used to classify information based on multiple requirements.</p>
+                </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- SYSTEMS AND DATA REPRESENTATION -->
+        <section id="systems-cli" class="project-group">
+            <h2 class="section-title">Systems and Data Representation</h2>
+
+            <div class="cards-grid">
+
+                <article class="card">
+                    <h3>Generational Hardware Breakdown</h3>
+
+                    <p class="artifact-meta">
+                        Learning Task 1 - Part 1 | Hardware Research and Comparison |
+                        Computer Generations, Processing Technologies, and Storage
+                    </p>
+
+                    <figure>
+                        <ul>
+                            <li>First Generation - Vacuum Tubes</li>
+                            <li>Second Generation - Transistors</li>
+                            <li>Third Generation - Integrated Circuits</li>
+                            <li>Fourth Generation - Microprocessors</li>
+                            <li>Fifth Generation - Artificial Intelligence and Machine Learning</li>
+                        </ul>
+
+                        <figcaption>
+                            Summary of the five computer generations and their main processing technologies.
+                        </figcaption>
+                    </figure>
+
+                    <p><strong>What I did:</strong> I studied and compared the five generations of computers, focusing on their hardware technologies and major developments.</p>
+
+                    <p><strong>What I learned:</strong> I learned how computer hardware evolved across generations and how technological improvements made computers more advanced.</p>
+                </article>
+
+                <article class="card">
+                    <h3>Water Billing System Variable Dictionary</h3>
+
+                    <p class="artifact-meta">
+                        Learning Task 2 - Problem Set 1 | Data Representation |
+                        Variables, Data Types, and Information Organization
+                    </p>
+
+                    <figure>
+                        <ul>
+                            <li><strong>consumption</strong> - FLOAT: Water consumption in cubic meters</li>
+                            <li><strong>is_senior</strong> - INTEGER/BOOLEAN: Identifies a registered senior citizen</li>
+                            <li><strong>volumetric_charges</strong> - FLOAT: Water consumption charge</li>
+                            <li><strong>base_fee</strong> - FLOAT: Fixed charge of PHP 120.00</li>
+                            <li><strong>subtotal</strong> - FLOAT: Amount after applying the discount</li>
+                            <li><strong>surcharge</strong> - FLOAT: Environmental and maintenance fee of PHP 35.00</li>
+                            <li><strong>discount</strong> - FLOAT: Senior citizen discount of 5%</li>
+                            <li><strong>total</strong> - FLOAT: Final amount payable</li>
+                        </ul>
+
+                        <figcaption>
+                            Selected variables, data types, and purposes from the water billing problem.
+                        </figcaption>
+                    </figure>
+
+                    <p><strong>What I did:</strong> I identified the variables used in the water billing algorithm and organized them according to their data types and purposes.</p>
+
+                    <p><strong>What I learned:</strong> I learned how variables and data types help organize information and make an algorithm easier to understand.</p>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- NETWORKING AND CYBERSECURITY -->
+ <section id="networking-security" class="project-group">
+            <h2 class="section-title">Networking and Cybersecurity Concepts</h2>
+
+            <div class="cards-grid">
+
+                <article class="card">
+                    <h3>Secure VLAN and Server Backup Scenario</h3>
+
+                    <p class="artifact-meta">
+                        Learning Task 1 - Part 2, Scenario 4 | Scenario Matching |
+                        Network Infrastructure, Secure VLANs, and Server Administration
+                    </p>
+
+                    <figure>
+                        <ul>
+                            <li>Workplace demand: A university needs to configure secure VLANs.</li>
+                            <li>Other requirements: Deploy directory services and manage campus-wide server backups.</li>
+                            <li>Selected discipline: Information Technology (IT).</li>
+                        </ul>
+                        <figcaption>
+                            Scenario from the ACM/IEEE Computing Discipline Matrix activity and its selected best-fit discipline.
+                        </figcaption>
+                    </figure>
+
+                    <p><strong>What I did:</strong> [Explain how you matched the university's requirements with Information Technology.]</p>
+
+                    <p><strong>What I learned:</strong> [Write one specific insight about network infrastructure or secure network management.]</p>
+                </article>
+
+                <article class="card">
+                    <h3>Post-Quantum Cryptographic Hashing Scenario</h3>
+
+                    <p class="artifact-meta">
+                        Learning Task 1 - Part 2, Scenario 3 | Scenario Matching |
+                        Cryptography, Algorithms, and Computer Science
+                    </p>
+
+                    <figure>
+                        <ul>
+                            <li>Workplace demand: A research laboratory needs mathematical proofs for a post-quantum cryptographic hashing algorithm.</li>
+                            <li>Selected discipline: Computer Science (CS).</li>
+                        </ul>
+                        <figcaption>
+                            Scenario from the ACM/IEEE Computing Discipline Matrix activity and its selected best-fit discipline.
+                        </figcaption>
+                    </figure>
+
+                    <p><strong>What I did:</strong> [Explain how you identified Computer Science as the best-fit discipline for the scenario.]</p>
+
+                    <p><strong>What I learned:</strong> [Write one specific insight about cryptography, algorithms, or computer security.]</p>
+                </article>
+
+
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Maryella Gamba | Camarines Sur Polytechnic Colleges, Nabua, Camarines Sur.</p>
+        <p>Built with Semantic HTML5 and Vanilla CSS. Validated via W3C Standards.</p>
+    </footer>
+
+</body>
+</html>
