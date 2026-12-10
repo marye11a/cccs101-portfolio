@@ -7,8 +7,8 @@
         {
             "type": "chrome",
             "request": "launch",
-            "name": "Open domain.html",
-            "file": "c:\\Users\\Admin\\Documents\\FP_Gamba\\cccs101-portfolio\\domain.html"
+            "name": "Open domains.html",
+            "file": "c:\\Users\\Admin\\Documents\\FP_Gamba\\cccs101-portfolio\\domains.html"
         }
     ]
 }

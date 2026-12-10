@@ -1,41 +1,56 @@
+
 /* ==========================================================================
    CCCS 101: CORE DESIGN SYSTEM & STYLESHEET
-   Author: Tiffany Lyn O. Pandes, MSc.
    ========================================================================== */
 
-/* 1. Universal Box-Sizing & Margin Reset */
+/* 1. Design Tokens */
+:root {
+    --primary-color: #1e3a8a;
+    --heading-color: #0f172a;
+    --text-color: #1e293b;
+    --muted-color: #475569;
+    --background-color: #f8fafc;
+    --surface-color: #ffffff;
+    --border-color: #e2e8f0;
+    --footer-text: #cbd5e1;
+    --radius: 8px;
+    --spacing: 1rem;
+}
+
+/* 2. Universal Reset */
 *, *::before, *::after {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
 }
 
-/* 2. Global Document Typography & Colors */
+/* 3. Global Typography and Colors */
 body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+        Roboto, "Helvetica Neue", Arial, sans-serif;
     font-size: 1rem;
     line-height: 1.6;
-    color: #1e293b;
-    background-color: #f8fafc;
+    color: var(--text-color);
+    background-color: var(--background-color);
     min-height: 100vh;
     display: flex;
     flex-direction: column;
 }
 
-/* 3. Header & Navigation (Flexbox) */
+/* 4. Header and Navigation */
 .site-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 1.25rem 2rem;
-    background-color: #ffffff;
-    border-bottom: 1px solid #e2e8f0;
+    background-color: var(--surface-color);
+    border-bottom: 1px solid var(--border-color);
 }
 
 .logo a {
     font-size: 1.25rem;
     font-weight: 700;
-    color: #1e3a8a;
+    color: var(--primary-color);
     text-decoration: none;
 }
 
@@ -46,7 +61,7 @@ body {
 }
 
 .nav-links a {
-    color: #475569;
+    color: var(--muted-color);
     text-decoration: none;
     font-weight: 500;
     transition: color 0.2s ease;
@@ -54,22 +69,23 @@ body {
 
 .nav-links a:hover,
 .nav-links a:focus {
-    color: #1e3a8a;
+    color: var(--primary-color);
 }
 
 .nav-links a.active {
-    color: #1e3a8a;
-    border-bottom: 2px solid #1e3a8a;
+    color: var(--primary-color);
+    border-bottom: 2px solid var(--primary-color);
     padding-bottom: 0.25rem;
 }
 
-/* 4. Main Container & Layout */
+/* 5. Main Container and Layout */
 .container {
     flex: 1;
     max-width: 1100px;
     margin: 0 auto;
     padding: 2.5rem 1.5rem;
     width: 100%;
+    min-width: 0;
 }
 
 .hero-section {
@@ -79,30 +95,32 @@ body {
 
 .hero-section h1 {
     font-size: 2.25rem;
-    color: #0f172a;
+    color: var(--heading-color);
     margin-bottom: 0.75rem;
 }
 
 .subtitle {
     font-size: 1.125rem;
-    color: #64748b;
+    color: var(--muted-color);
     margin-bottom: 1rem;
     font-weight: 500;
 }
 
-/* 5. Flexbox Grid Cards */
+/* 6. Cards and Flexbox Grid */
 .cards-grid {
     display: flex;
     flex-wrap: wrap;
     gap: 1.5rem;
     justify-content: space-between;
+    min-width: 0;
 }
 
 .card {
     flex: 1 1 calc(33.333% - 1.5rem);
-    background-color: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 8px;
+    min-width: 0;
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
     padding: 1.75rem;
     display: flex;
     flex-direction: column;
@@ -117,19 +135,19 @@ body {
 
 .card h3 {
     font-size: 1.25rem;
-    color: #1e3a8a;
+    color: var(--primary-color);
     margin-bottom: 0.75rem;
 }
 
 .card p {
-    color: #475569;
+    color: var(--muted-color);
     margin-bottom: 1.5rem;
     font-size: 0.95rem;
 }
 
 .btn {
     display: inline-block;
-    color: #1e3a8a;
+    color: var(--primary-color);
     text-decoration: none;
     font-weight: 600;
     font-size: 0.9rem;
@@ -139,7 +157,7 @@ body {
     text-decoration: underline;
 }
 
-/* 6. Section Headings and Project Page Sections (targets of the #anchor links on the home page) */
+/* 7. Section Headings and Project Sections */
 .project-group {
     margin-bottom: 2.5rem;
 }
@@ -147,21 +165,217 @@ body {
 .section-title,
 .project-group > h2 {
     font-size: 1.5rem;
-    color: #0f172a;
+    color: var(--heading-color);
     margin-bottom: 1rem;
 }
 
-/* Project cards have no bottom link, so keep their content at the top.
-   (.card uses space-between to pin the home page "Explore" links to the bottom,
-   which would push short text to the bottom of a stretched project card.) */
 .project-group .card {
     justify-content: flex-start;
 }
 
-/* 7. Semantic Footer */
+/* 8. About Page */
+.about-section {
+    margin-bottom: 2rem;
+}
+
+.about-section h2 {
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+
+/* Profile image beside introduction on desktop */
+.profile-layout {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.profile-layout img {
+    width: 250px;
+    max-width: 100%;
+    height: auto;
+    object-fit: cover;
+    border-radius: var(--radius);
+}
+
+.skills-card {
+    background-color: var(--surface-color);
+    padding: 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+}
+
+/* 9. Images */
+.project-group img,
+.picture img,
+.picture2 img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    object-fit: cover;
+    border-radius: var(--radius);
+}
+
+.project-group img {
+    width: 100%;
+    max-width: 500px;
+}
+
+.picture img {
+    width: 100%;
+    max-width: 705px;
+}
+
+.picture2 img {
+    width: 100%;
+    max-width: 700px;
+}
+
+/* 10. Tables */
+.table-scroll {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+    background-color: var(--surface-color);
+}
+
+caption {
+    color: var(--muted-color);
+    font-weight: 600;
+    text-align: left;
+    padding: 0.75rem;
+}
+
+th,
+td {
+    border: 1px solid var(--border-color);
+    padding: 0.75rem;
+    text-align: left;
+}
+
+th {
+    background-color: var(--primary-color);
+    color: var(--surface-color);
+}
+
+/* 11. Project Artifacts and Evidence */
+.artifact-meta {
+    color: var(--muted-color);
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+}
+
+figure {
+    margin: 1rem 0;
+}
+
+figcaption {
+    color: var(--muted-color);
+    font-size: 0.9rem;
+    padding: 0.5rem 0;
+}
+
+pre {
+    max-width: 100%;
+    overflow-x: auto;
+    padding: 1rem;
+    margin: 1rem 0;
+    background-color: #e2e8f0;
+    border-radius: var(--radius);
+    white-space: pre;
+}
+
+pre code,
+code {
+    font-family: Consolas, Monaco, monospace;
+}
+
+/* 12. Reflection Cards */
+.reflection {
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+/* 13. Contact Form */
+.form-group {
+    margin-bottom: 1.25rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group textarea {
+    display: block;
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    font: inherit;
+    color: var(--text-color);
+    background-color: var(--surface-color);
+}
+
+.form-group textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+button {
+    padding: 0.75rem 1.25rem;
+    background-color: var(--primary-color);
+    color: var(--surface-color);
+    border: none;
+    border-radius: var(--radius);
+    font: inherit;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #172554;
+}
+
+/* 14. Skip Link */
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: 1rem;
+    z-index: 1000;
+    padding: 0.75rem 1rem;
+    background-color: var(--primary-color);
+    color: var(--surface-color);
+    text-decoration: none;
+}
+
+.skip-link:focus {
+    top: 1rem;
+}
+
+/* 15. Visible Keyboard Focus */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid var(--primary-color);
+    outline-offset: 3px;
+}
+
+/* 16. Footer */
 .site-footer {
-    background-color: #0f172a;
-    color: #94a3b8;
+    background-color: var(--heading-color);
+    color: var(--footer-text);
     text-align: center;
     padding: 2rem 1.5rem;
     font-size: 0.875rem;
@@ -172,15 +386,16 @@ body {
     margin-top: 0.5rem;
 }
 
-/* 8. Mobile Viewport Media Query */
+/* 17. Responsive Layout */
 @media (max-width: 768px) {
     .site-header {
         flex-direction: column;
         gap: 1rem;
+        padding: 1rem;
     }
 
     .nav-links {
-        flex-wrap: wrap;            /* links drop to a new row if you add more pages later */
+        flex-wrap: wrap;
         justify-content: center;
         gap: 1rem;
     }
@@ -188,49 +403,52 @@ body {
     .card {
         flex: 1 1 100%;
     }
-}
-/* About Page */
-.about-section {
-    margin-bottom: 2rem;
-}
 
-.about-section h2 {
-    color: #1e3a8a;
-    margin-bottom: 0.5rem;
-}
+    .profile-layout {
+        flex-direction: column;
+        align-items: flex-start;
+    }
 
-.skills-card {
-    background: #ffffff;
-    padding: 1rem;
-    border: 1px solid #e2e8f0;
-    border-radius: 8px;
+    .container {
+        padding: 1.5rem 1rem;
+    }
 }
 
-.table-scroll {
-    max-width: 100%;
-    overflow-x: auto;
+/* 18. Small Phone Screens */
+@media (max-width: 375px) {
+    .nav-links {
+        gap: 0.5rem;
+    }
+
+    .nav-links a {
+        font-size: 0.9rem;
+    }
+
+    .hero-section h1 {
+        font-size: 1.75rem;
+    }
+
+    .container {
+        padding: 1rem 0.75rem;
+    }
+
+    .card {
+        padding: 1rem;
+    }
 }
 
-.project-group img {
-    width: 500px;
-    height: 250px;
-    object-fit: cover;
-    border-radius: 8px;
+/* 19. Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .card:hover {
+        transform: none;
+    }
 }
-
-.picture img{
-    width: 705px;
-    height: 850px;
-    object-fit: cover;
-    border-radius: 8px;
-
-}
-
-.picture2 img{
-    width: 700px;
-    height: 695px;
-    object-fit: cover;
-    border-radius: 8px;
-
-}
-
