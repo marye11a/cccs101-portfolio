@@ -452,3 +452,63 @@ textarea:focus-visible {
         transform: none;
     }
 }
+
+/* About Page - Profile Section */
+#profile,
+#academic-background {
+    margin: 30px auto;
+    padding: 30px;
+    max-width: 1000px;
+    background-color: var(--surface-color);
+    border-radius: var(--radius);
+}
+
+#profile h2,
+#academic-background h2 {
+    color: var(--heading-color);
+    margin-bottom: 20px;
+}
+
+#personal-information {
+    margin: 20px 0;
+    padding: 20px;
+    background-color: var(--background-color);
+    border-radius: var(--radius);
+}
+
+#personal-information dl {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 12px;
+}
+
+#personal-information dt {
+    font-weight: bold;
+    color: var(--heading-color);
+}
+
+#personal-information dd {
+    margin: 0;
+}
+
+#profile p,
+#academic-background p {
+    line-height: 1.7;
+    margin-bottom: 15px;
+}
+
+@media (max-width: 600px) {
+    #profile,
+    #academic-background {
+        padding: 18px;
+    }
+
+    #personal-information dl {
+        grid-template-columns: 1fr;
+        gap: 5px;
+    }
+
+    #personal-information dd {
+        margin-bottom: 12px;
+    }
+}
